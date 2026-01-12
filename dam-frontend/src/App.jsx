@@ -24,6 +24,7 @@ export default function App() {
   const [selectedAssets, setSelectedAssets] = useState(new Set());
   const [isDeleting, setIsDeleting] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [uploadTags, setUploadTags] = useState("");
 
   const { data: assets = [], isLoading, error: assetsError, refetch } = useAssets(filters);
   const { 
@@ -46,7 +47,9 @@ export default function App() {
   };
 
   const handleMultipleFiles = async (files) => {
-    await uploadMultipleFiles(files);
+    await uploadMultipleFiles(files, uploadTags);
+    // Clear tags after upload
+    setUploadTags("");
   };
 
   const handleSelectAsset = (assetId, isSelected) => {
@@ -167,6 +170,22 @@ export default function App() {
         </header>
 
         <div className="upload-section fade-in">
+          <div className="upload-tags-container card">
+            <label htmlFor="upload-tags" className="upload-tags-label">
+              Tags (optional)
+            </label>
+            <input
+              id="upload-tags"
+              type="text"
+              placeholder="Enter tags separated by commas (e.g., nature, vacation, 2024)"
+              value={uploadTags}
+              onChange={(e) => setUploadTags(e.target.value)}
+              className="upload-tags-input"
+            />
+            <p className="upload-tags-hint">
+              Add tags to organize your assets. Separate multiple tags with commas.
+            </p>
+          </div>
           <UploadZone 
             onFileSelect={handleMultipleFiles} 
             onError={(errorMsg) => setError(errorMsg)}

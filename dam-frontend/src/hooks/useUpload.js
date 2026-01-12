@@ -85,7 +85,7 @@ export function useUpload(onSuccess) {
     }
   };
 
-  const uploadMultipleFiles = async (files) => {
+  const uploadMultipleFiles = async (files, tags = "") => {
     if (!files || files.length === 0) return;
     
     setError(null);
@@ -115,6 +115,9 @@ export function useUpload(onSuccess) {
 
       const formData = new FormData();
       formData.append("file", file);
+      if (tags && tags.trim()) {
+        formData.append("tags", tags.trim());
+      }
 
       try {
         await api.post("/assets/upload", formData, {
